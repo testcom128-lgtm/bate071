@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>낚시 MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="title-row">
+      <h1>🎣 바이트!</h1>
+      <button id="openPatchNotesButton" class="patch-notes-button">패치노트</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- 낚시 화면 -->
+      <section id="screen-fishing" class="screen active">
+        <div class="card top-card">
+          <div><strong>골드:</strong> <span id="gold">0</span> G</div>
+          <div><strong>상태:</strong> <span id="message">낚시를 시작해 보세요.</span></div>
+        </div>
+
+        <div class="card">
+          <h2>성장 정보</h2>
+          <div id="levelAreaBox">불러오는 중...</div>
+        </div>
+
+        <div class="card">
+          <button id="openAreaModalButton">수역 선택</button>
+          <button id="startFishingButton">낚시 시작</button>
+          <button id="hookButton" disabled>챔질!</button>
+          <button id="sellAllButton">보관 물고기 전부 판매</button>
+        </div>
+
+        <div class="card">
+          <h2>포획 미니게임</h2>
+          <div id="minigameWrap" class="minigame-wrap hidden">
+            <div class="capture-info">
+              <span>포획 진행도</span>
+              <span id="capturePercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div id="gameArea" class="game-area">
+              <div id="fishMarker" class="fish-marker">🐟</div>
+              <div id="captureZone" class="capture-zone"></div>
+            </div>
+
+            <button id="controlButton" class="control-button" disabled>꾹 눌러서 당기기</button>
+          </div>
+
+          <div id="minigameHint" class="hint">
+            입질에 성공하면 여기서 포획 미니게임이 시작됩니다.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>보관 중인 물고기</h2>
+          <div id="inventoryBox">보관 중인 물고기가 없습니다.</div>
+        </div>
+
+        <div class="card">
+          <h2>최근 기록</h2>
+          <div id="historyBox">아직 기록이 없습니다.</div>
+        </div>
+      </section>
+
+      <!-- 장비 화면 -->
+      <section id="screen-equipment" class="screen">
+        <div class="card top-card">
+          <div><strong>골드:</strong> <span id="goldEquipment">0</span> G</div>
+          <div><strong>안내:</strong> 장비와 캐릭터를 확인하고 교체할 수 있습니다.</div>
+        </div>
+
+        <div class="card">
+          <h2>장비창</h2>
+          <div id="equipmentBox">장비 정보를 불러오는 중...</div>
+        </div>
+
+        <div class="card">
+          <h2>캐릭터</h2>
+          <div id="characterBox">보유 캐릭터 없음</div>
+        </div>
+      </section>
+
+      <!-- 상점 화면 -->
+      <section id="screen-shop" class="screen">
+        <div class="card top-card">
+          <div><strong>골드:</strong> <span id="goldShop">0</span> G</div>
+          <div><strong>안내:</strong> 필요한 장비를 구매하세요.</div>
+        </div>
+
+        <div class="card">
+          <h2>상점</h2>
+          <div id="shopBox">상점 정보를 불러오는 중...</div>
+        </div>
+      </section>
+
+      <!-- 가챠 화면 -->
+      <section id="screen-gacha" class="screen">
+        <div class="card top-card">
+          <div><strong>골드:</strong> <span id="goldGacha">0</span> G</div>
+          <div><strong>안내:</strong> 캐릭터를 뽑아 보세요.</div>
+        </div>
+
+        <div class="card">
+          <h2>가챠</h2>
+          <button id="gachaButton">뽑기 (300G)</button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-screen="fishing">🎣 낚시</button>
+      <button class="nav-button" data-screen="equipment">🎒 장비</button>
+      <button class="nav-button" data-screen="shop">🏪 상점</button>
+      <button class="nav-button" data-screen="gacha">🎲 가챠</button>
+    </nav>
+  </div>
+
+  <!-- 패치노트 팝업 -->
+  <div id="patchNotesModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-title">패치노트</div>
+      <div id="patchNotesContent" class="modal-desc patch-notes-content">
+[ver 0.9.0]
+- 수역 / 레벨 시스템 추가
+- 가챠 연출 추가
+- 캐릭터 상세 팝업 추가
+- 장비 특성 다양화 적용
+
+[ver 0.8.0]
+- 장비 / 상점 시스템 추가
+- 캐릭터 가챠 및 장착 기능 추가
+      </div>
+      <button id="closePatchNotesButton" class="modal-close-button">닫기</button>
+    </div>
+  </div>
+
+  <!-- 수역 선택 팝업 -->
+  <div id="areaModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-title">수역 선택</div>
+      <div id="areaListBox" class="modal-desc">불러오는 중...</div>
+      <button id="closeAreaModalButton" class="modal-close-button secondary-button">닫기</button>
+    </div>
+  </div>
+
+  <!-- 가챠 연출 모달 -->
+  <div id="gachaRevealModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="reveal-card">
+      <div class="reveal-title">연결 중...</div>
+      <div id="gachaRevealOrb" class="gacha-orb orb-rare"></div>
+      <div id="gachaRevealText" class="reveal-text">기운이 모이고 있습니다...</div>
+    </div>
+  </div>
+
+  <!-- 가챠 결과 팝업 -->
+  <div id="gachaModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card result-pop">
+      <div class="modal-title">가챠 결과</div>
+
+      <img id="gachaModalImage" src="" alt="캐릭터 이미지" class="modal-character-image" />
+
+      <div id="gachaModalRarity" class="modal-rarity">Rare</div>
+      <div id="gachaModalName" class="modal-name">캐릭터 이름</div>
+      <div id="gachaModalType" class="modal-type">역할군</div>
+      <div id="gachaModalStar" class="modal-star">⭐1</div>
+      <div id="gachaModalDesc" class="modal-desc">새 캐릭터 획득!</div>
+
+      <button id="closeGachaModalButton" class="modal-close-button">확인</button>
+    </div>
+  </div>
+
+  <!-- 캐릭터 상세 팝업 -->
+  <div id="characterDetailModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-title">캐릭터 정보</div>
+
+      <img id="characterDetailImage" src="" alt="캐릭터 이미지" class="modal-character-image" />
+
+      <div id="characterDetailRarity" class="modal-rarity">Rare</div>
+      <div id="characterDetailName" class="modal-name">캐릭터 이름</div>
+      <div id="characterDetailType" class="modal-type">역할군</div>
+      <div id="characterDetailStar" class="modal-star">⭐1</div>
+      <div id="characterDetailSkill" class="modal-desc">스킬 설명</div>
+
+      <button id="characterEquipButton" class="modal-close-button">장착</button>
+      <button id="closeCharacterDetailModalButton" class="modal-close-button secondary-button">닫기</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
